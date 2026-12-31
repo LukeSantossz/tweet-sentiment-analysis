@@ -8,6 +8,10 @@
 
 Fine-tunes the task-agnostic `cardiffnlp/twitter-roberta-base` backbone on `dair-ai/emotion` and measures it against a frozen-features baseline: **0.887 macro F1 against 0.584** on the full 2,000-row test split.
 
+![Python session calling preprocess_for_model on three short texts: mentions become @user and URLs become http](docs/screenshots/preprocessing.png)
+
+The normalization contract, `preprocess_for_model`, run from a clone of this repository.
+
 ## What It Does
 
 Classifies short social-media text into six emotions, with the preprocessing, training, evaluation and batch-inference tooling around it.
