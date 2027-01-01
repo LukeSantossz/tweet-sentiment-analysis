@@ -6,13 +6,15 @@
 
 # tweet-sentiment-analysis: Twitter-tuned RoBERTa emotion classification
 
-Fine-tunes the task-agnostic `cardiffnlp/twitter-roberta-base` backbone on `dair-ai/emotion` and measures it against a frozen-features baseline: **0.887 macro F1 against 0.584** on the full 2,000-row test split.
+Fine-tunes the task-agnostic `cardiffnlp/twitter-roberta-base` backbone on `dair-ai/emotion` and measures it against a frozen-features baseline: **0.882 macro F1 against 0.584** on the full 2,000-row test split.
 
 ![Python session calling preprocess_for_model on three short texts: mentions become @user and URLs become http](docs/screenshots/preprocessing.png)
 
 The normalization contract, `preprocess_for_model`, run from a clone of this repository.
 
 **Live demo:** [tweet-emotion-classifier](https://huggingface.co/spaces/Luke254/tweet-emotion-classifier), a Gradio Space on ZeroGPU. **Model:** [Luke254/twitter-roberta-emotion](https://huggingface.co/Luke254/twitter-roberta-emotion), fine-tuned for six-class emotion classification (sadness, joy, love, anger, fear, surprise).
+
+**Portfolio:** [More projects by Lucas Gonçalves](https://lukesz-portifolio.vercel.app/#work)
 
 ## What It Does
 
@@ -87,16 +89,19 @@ Both models were evaluated on the full `dair-ai/emotion` test split (2,000 rows)
 | Model | Accuracy | Macro F1 |
 | --- | --- | --- |
 | Frozen-features baseline | 67.5% | 0.584 |
-| **Fine-tuned, balanced class weights** | **92.3%** | **0.887** |
+| **Fine-tuned, balanced class weights** | **92.2%** | **0.882** |
 
-Also recorded in the same run:
+Macro F1 gain over the baseline: +51.0%.
 
-- Macro F1 gain over the baseline: +51.9%.
+The fine-tuned results above are from the published [Luke254/twitter-roberta-emotion](https://huggingface.co/Luke254/twitter-roberta-emotion) model, retrained on CPU with the same configuration.
+
+Recorded in the original run (92.3% accuracy, 0.887 macro F1, +51.9% over the baseline):
+
 - Class-weight ablation: 0.887 with weights against 0.877 without, so +0.010 macro F1.
 - Calibration: expected calibration error 0.044.
 - Largest per-class F1 gains: love +0.43, fear +0.33, surprise +0.32. The rare classes gain most.
 
-**Where these numbers come from.** They are the recorded output of [`notebooks/06_emotion_evaluation.ipynb`](notebooks/06_emotion_evaluation.ipynb), which writes each value into its own markdown cells and into `outputs/nb06_summary.json`. Notebook outputs are stripped before commit, so the markdown cells are the durable record. The run used an RTX 3070 with fp16, seed 42 (`SEED` in `src/training.py`).
+**Where the original run numbers come from.** They are the recorded output of [`notebooks/06_emotion_evaluation.ipynb`](notebooks/06_emotion_evaluation.ipynb), which writes each value into its own markdown cells and into `outputs/nb06_summary.json`. Notebook outputs are stripped before commit, so the markdown cells are the durable record. The run used an RTX 3070 with fp16, seed 42 (`SEED` in `src/training.py`).
 
 ### Preprocessing throughput
 
