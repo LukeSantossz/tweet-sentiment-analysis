@@ -12,6 +12,8 @@ Fine-tunes the task-agnostic `cardiffnlp/twitter-roberta-base` backbone on `dair
 
 The normalization contract, `preprocess_for_model`, run from a clone of this repository.
 
+**Live demo:** [tweet-emotion-classifier](https://huggingface.co/spaces/Luke254/tweet-emotion-classifier), a Gradio Space on ZeroGPU. **Model:** [Luke254/twitter-roberta-emotion](https://huggingface.co/Luke254/twitter-roberta-emotion), fine-tuned for six-class emotion classification (sadness, joy, love, anger, fear, surprise).
+
 ## What It Does
 
 Classifies short social-media text into six emotions, with the preprocessing, training, evaluation and batch-inference tooling around it.
@@ -25,7 +27,7 @@ Classifies short social-media text into six emotions, with the preprocessing, tr
 
 ## What It Is
 
-A research codebase and ML pipeline. It produces a fine-tuned emotion classifier plus the scripts that train, evaluate and apply it. It is not a service: there is no REST API, no UI and no container yet (issues #36, #37, #38).
+A research codebase and ML pipeline. It produces a fine-tuned emotion classifier plus the scripts that train, evaluate and apply it. This repository is not a service itself: it ships no REST API, no built-in UI and no container yet (issues #36, #37, #38); the live demo linked above hosts the fine-tuned model separately on Hugging Face Spaces.
 
 The project started as 3-class sentiment. Fine-tuning the already TweetEval-tuned `twitter-roberta-base-sentiment` on the same task regressed against its own baseline (issue #59), so the primary task moved to emotion on a task-agnostic backbone, where fine-tuning has something left to learn (ADR 0011). The v1 sentiment code is frozen at tag `v1-sentiment`.
 
